@@ -4,8 +4,9 @@ Notes on language models: how they are trained, how inference gets faster, and
 what the measurements really show. The repo is meant to grow. New topics get
 their own folder under `docs/`, and each page answers one question.
 
-## Training notes
+## Studies
 
+- [Long-context inference on a V100 and an RTX 3060](docs/runtime/heterogeneous-inference.md) compares one and two GPUs on cold prompts, repeated prefixes and interleaved chat requests. The [paired CSV files](docs/runtime/data/) contain the measurements.
 - [DFlash2 Stage-2](docs/overview/pipeline.md) covers the trainer, formulas,
   validation and runtime benchmark from 13 November.
 - The [Whittle experiment history](docs/experiments/index.md) follows DFlash2
@@ -37,7 +38,7 @@ Russian README: [README.ru.md](README.ru.md).
 | Optimization | Clipping, AdamW, learning rate, mixed precision |
 | Validation | Offline metrics, prefix proxy, validation windows, the 854 training positions |
 | Multi-anchor analysis | What averaging over anchors changes, how much coverage it buys |
-| Runtime and benchmark | Server verification, acceptance, speedup model, the 768-request benchmark, paired bootstrap |
+| Runtime and benchmark | Server verification, acceptance, the 768-request benchmark, long-context GPU placement and cache reuse |
 | Training workflow | Checkpoint choice, feature storage, optimizer state memory, export rounding |
 | Dataset | Mixing ratios and split leakage |
 | Whittle experiments | Configurations, completed budgets, results and checkpoint lineage through 16 November 2026 |
@@ -46,7 +47,7 @@ Russian README: [README.ru.md](README.ru.md).
 
 ## Preview locally
 
-Python 3.10 or newer.
+Python 3.11.5 or newer is required by the pinned Markdown extensions.
 
 ```bash
 python3 -m venv .venv
@@ -58,8 +59,13 @@ mkdocs serve
 Open <http://127.0.0.1:8000/ML-Docs/> for English and
 <http://127.0.0.1:8000/ML-Docs/ru/> for Russian. The `/ML-Docs/` prefix comes
 from `site_url`, configured for a GitHub Pages project site.
-Before pushing, run `mkdocs build --strict`: it fails on broken links and pages
-missing from the navigation.
+Run `mkdocs build --strict` to check internal links, section anchors and navigation in both languages.
+
+Run the site tests after installing the dependencies. They build both languages in a temporary directory, follow internal links and check that the language switch opens the same topic.
+
+```bash
+python -m unittest discover -s tests
+```
 
 ## Adding a page
 
@@ -89,8 +95,8 @@ JavaScript toolchain:
 - Diagrams: `pymdownx.superfences` turns ` ```mermaid ` fences into
   `<pre class="mermaid">` for the vendored Mermaid build.
 - Languages: `mkdocs-static-i18n` in suffix mode pairs `page.md` with
-  `page.ru.md`, builds both trees, and drives Material's header selector through
-  `extra.alternate`.
+  `page.ru.md`, builds both trees, and generates Material's language selector
+  using the site's base path.
 
 Both are pinned upstream releases copied in as-is: KaTeX 0.16.22 and Mermaid
 11.4.1.
@@ -117,6 +123,4 @@ Referenced trainer files and the Coach experiment archive are not included in
 this repository. Training and archive tests were not rerun for this documentation
 edit. See [sources](docs/sources.md) and [archive details](docs/experiments/coach.md).
 
-## Licence and status
-
-Internal notes. No model weights, datasets or trainer code are included.
+The repository contains public documentation and the numeric measurement tables linked from each study.

@@ -1,7 +1,6 @@
 site_name: LM Knowledge Base
 site_description: >-
-  Whittle draft training notes covering DFlash2 experiments and offline
-  EAGLE-3 training on V100.
+  Whittle draft training and measured long-context inference on a V100 and an RTX 3060.
 site_url: https://biscet.github.io/ML-Docs/
 repo_url: https://github.com/biscet/ML-Docs
 repo_name: biscet/ML-Docs
@@ -38,15 +37,6 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
 
-extra:
-  alternate:
-    - name: English
-      link: /
-      lang: en
-    - name: Русский
-      link: /ru/
-      lang: ru
-
 plugins:
   - search
   - i18n:
@@ -62,8 +52,7 @@ plugins:
           build: true
           site_name: База знаний по LLM
           site_description: >-
-            Заметки об обучении draft-моделей для Whittle. Эксперименты
-            с DFlash2 и офлайн-обучение EAGLE-3 на V100.
+            Обучение draft-моделей Whittle и измерения инференса с длинным контекстом на V100 и RTX 3060.
           theme:
             language: ru
           nav_translations:
@@ -180,6 +169,12 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  nav:
+    omitted_files: warn
+  links:
+    anchors: warn
 
 nav:
   - Home: index.md

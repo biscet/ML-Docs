@@ -1,13 +1,12 @@
-# Whittle draft training
+# Language model training and inference
 
-Updated 18 November 2026.
-
-Training notes for DFlash2 and EAGLE-3 with Whittle as the target model.
+The Whittle studies follow draft training from target features to runtime acceptance. The Qwen3.8 study measures how GPU placement and prefix reuse affect long-context requests.
 
 ## Where to start
 
 | Material | Contents |
 | --- | --- |
+| [Long-context inference on a V100 and an RTX 3060](runtime/heterogeneous-inference.md) | Paired measurements of prompt processing, generation, energy and cache reuse |
 | [Stage-2 walkthrough](overview/pipeline.md) | Data, architecture, loss, validation and runtime benchmark for the 13 November run |
 | [Whittle experiments](experiments/index.md) | Training configurations, completed budgets, results and checkpoint lineage through 16 November |
 | [EAGLE-3 for Whittle](eagle3/whittle-features.md) | How EAGLE-3 works, Whittle features and the V100 run |
