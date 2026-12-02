@@ -1,10 +1,11 @@
 # LM Knowledge Base
 
-Notes on language models: how they are trained, how inference gets faster, and
-what the measurements really show. The repo is meant to grow. New topics get
+Notes on training language models, accelerating inference and fitting music retrieval models. The repo is meant to grow. New topics get
 their own folder under `docs/`, and each page answers one question.
 
 ## Studies
+
+- Music search with SBS-Music-Training covers [building labeled comparisons](docs/music/comparisons.md) and [training and testing a retrieval metric](docs/music/retrieval-training.md).
 
 - [Long-context inference on a V100 and an RTX 3060](docs/runtime/heterogeneous-inference.md) compares one and two GPUs on cold prompts, repeated prefixes and interleaved chat requests. The [paired CSV files](docs/runtime/data/) contain the measurements.
 - [DFlash2 Stage-2](docs/overview/pipeline.md) covers the trainer, formulas,

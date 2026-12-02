@@ -1,6 +1,6 @@
 site_name: LM Knowledge Base
 site_description: >-
-  Whittle draft training and measured long-context inference on a V100 and an RTX 3060.
+  Music retrieval, Whittle draft training and measured long-context inference on a V100 and an RTX 3060.
 site_url: https://biscet.github.io/ML-Docs/
 repo_url: https://github.com/biscet/ML-Docs
 repo_name: biscet/ML-Docs
@@ -52,10 +52,13 @@ plugins:
           build: true
           site_name: База знаний по LLM
           site_description: >-
-            Обучение draft-моделей Whittle и измерения инференса с длинным контекстом на V100 и RTX 3060.
+            Музыкальный поиск, обучение draft-моделей Whittle и измерения инференса с длинным контекстом на V100 и RTX 3060.
           theme:
             language: ru
           nav_translations:
+            Music retrieval: Музыкальный поиск
+            Building audio comparisons: Подготовка аудиосравнений
+            Training a retrieval metric: Обучение метрики поиска
             Home: Главная
             Overview: Обзор
             What DFlash2 trains: Что обучает DFlash2
@@ -178,6 +181,9 @@ validation:
 
 nav:
   - Home: index.md
+  - Music retrieval:
+      - Building audio comparisons: music/comparisons.md
+      - Training a retrieval metric: music/retrieval-training.md
   - Overview:
       - What DFlash2 trains: overview/what-dflash-trains.md
       - Notation: overview/notation.md
