@@ -1,4 +1,6 @@
-# LM Knowledge Base
+![LM Docs — LM Knowledge Base](assets/lm-docs.svg)
+
+[Русская версия](README.ru.md)
 
 Notes on training language models, accelerating inference and fitting music retrieval models. The repo is meant to grow. New topics get
 their own folder under `docs/`, and each page answers one question.
@@ -19,8 +21,6 @@ their own folder under `docs/`, and each page answers one question.
 The site is bilingual. Every page has an English file and a Russian twin, built
 at `/` and `/ru/`, and the header carries a language switch that stays on the
 same page.
-
-Russian README: [README.ru.md](README.ru.md).
 
 ## What is inside
 
