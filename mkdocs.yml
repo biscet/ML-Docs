@@ -103,6 +103,7 @@ plugins:
             Acceptance rate: Acceptance
             Speedup model: Модель ускорения
             Benchmark setup: Постановка бенчмарка
+            ThunderLLM experiments: Эксперименты ThunderLLM
             Heterogeneous inference: Инференс на двух разных GPU
             Paired bootstrap: Парный bootstrap
             Loss and accuracy deltas: Изменения loss и accuracy
@@ -227,6 +228,7 @@ nav:
       - Acceptance rate: runtime/acceptance.md
       - Speedup model: runtime/speedup-model.md
       - Benchmark setup: runtime/benchmark.md
+      - ThunderLLM experiments: runtime/thunderllm.md
       - Heterogeneous inference: runtime/heterogeneous-inference.md
       - Paired bootstrap: runtime/bootstrap.md
       - Loss and accuracy deltas: runtime/metric-deltas.md

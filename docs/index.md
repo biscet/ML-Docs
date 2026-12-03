@@ -7,6 +7,7 @@ The Whittle studies follow draft training from target features to runtime accept
 | Material | Contents |
 | --- | --- |
 | [Music search](music/comparisons.md) | Build audio comparisons, then [fit and test a retrieval metric](music/retrieval-training.md) on frozen encoder vectors |
+| [ThunderLLM experiments](runtime/thunderllm.md) | Nine studies of GPU placement, long coding tasks, KV reuse, vision and Volta kernels, including failed trials. |
 | [Long-context inference on a V100 and an RTX 3060](runtime/heterogeneous-inference.md) | Paired measurements of prompt processing, generation, energy and cache reuse |
 | [Stage-2 walkthrough](overview/pipeline.md) | Data, architecture, loss, validation and runtime benchmark for the 13 November run |
 | [Whittle experiments](experiments/index.md) | Training configurations, completed budgets, results and checkpoint lineage through 16 November |

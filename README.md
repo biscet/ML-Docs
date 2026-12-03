@@ -7,6 +7,7 @@ their own folder under `docs/`, and each page answers one question.
 
 - Music search with SBS-Music-Training covers [building labeled comparisons](docs/music/comparisons.md) and [training and testing a retrieval metric](docs/music/retrieval-training.md).
 
+- [ThunderLLM experiments](docs/runtime/thunderllm.md) — nine studies of GPU placement, long coding tasks, KV reuse, vision and Volta kernels, including failed trials.
 - [Long-context inference on a V100 and an RTX 3060](docs/runtime/heterogeneous-inference.md) compares one and two GPUs on cold prompts, repeated prefixes and interleaved chat requests. The [paired CSV files](docs/runtime/data/) contain the measurements.
 - [DFlash2 Stage-2](docs/overview/pipeline.md) covers the trainer, formulas,
   validation and runtime benchmark from 13 November.
